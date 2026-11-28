@@ -31,6 +31,8 @@ def footer(page):
  return localized(markup,page)
 def apply_layout(text,page):
  if page=='community-admin.html':return text
+ # The bilingual portal owns its shell and loads the shared behavior directly.
+ if page in ['index.html','index-ta.html'] and 'href="/podaturpet-portal.css"' in text:return text
  if re.search(r'<meta[^>]+http-equiv=["\']refresh',text,re.I):return text
  # Existing native app language/font-size controls remain functional in the shared header.
  if 'data-site-shell="true"' not in text:
