@@ -60,10 +60,10 @@
     const refresh=document.createElement('button');refresh.type='button';refresh.textContent=ta?'புதுப்பி':'Refresh';refresh.addEventListener('click',loadCounts);top.append(refresh);panel.append(top);
     const total=document.createElement('p');total.className='stats-total';total.setAttribute('aria-live','polite');
     total.textContent=stats?new Intl.NumberFormat(ta?'ta-IN':'en-US').format(stats.siteViews):(statsError?'—':'…');panel.append(total);
-    const note=document.createElement('p');note.className='stats-note';note.textContent=ta?'கடந்த 30 நாட்களின் மொத்தத் தளப் பார்வைகள். மீண்டும் திறந்ததும் எண்ணப்படும்; தனிநபர் எண்ணிக்கை அல்ல.':'Recorded site-wide page loads in the last 30 days. Repeat visits count; this is not a unique-person total.';panel.append(note);
+    const note=document.createElement('p');note.className='stats-note';note.textContent=ta?'கடந்த 30 நாட்களில் அனுமதியுடன் பதிவான பார்வைகள். மீண்டும் திறந்ததும் எண்ணப்படும்; தனிநபர் எண்ணிக்கை அல்ல.':'Consenting page views across this site over 30 days. Browser privacy settings can limit coverage. Repeat visits count; this is not a unique-person total.';panel.append(note);
     if(statsError){const error=document.createElement('p');error.className='stats-error';error.setAttribute('role','status');error.textContent=ta?'நேரடி எண்ணிக்கையைப் பெற முடியவில்லை. Refresh முயலுங்கள். API இணைப்பைச் சரிபார்க்க வேண்டும்.':'Live counts could not be reached. Try Refresh. The analytics API connection may need attention.';panel.append(error);}
     if(!stats)return;
-    const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent=ta?'நாடு · மாநிலம் · நகரம் வாரியாகப் பாருங்கள்':'View countries, states and cities';details.open=false;details.append(summary);
+    const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent=ta?'நாடு · மாநிலம் · நகரம் வாரியாகப் பாருங்கள்':'View countries, states and cities';details.open=true;details.append(summary);
     const scope=document.createElement('p');scope.textContent=ta?'முழுத் தளத்தின் முதல் 50 இடங்கள். இடம் தோராயமானது; கிடைக்காத விவரம் குறிப்பிடப்படும். IP அல்லது தனிநபர் பதிவுகள் காட்டப்படாது.':'Top 50 locations across the site. Geography is approximate; unavailable fields are labelled. No IP addresses or individual visitor records are shown.';details.append(scope);
     const missing=ta?'கிடைக்கவில்லை':'Unavailable';
     const regionNames=typeof Intl.DisplayNames==='function'?new Intl.DisplayNames([ta?'ta':'en'],{type:'region'}):null;
@@ -75,7 +75,7 @@
       if(!geo.length){const empty=document.createElement('p');empty.textContent=ta?'இந்தக் காலத்தில் பதிவான பார்வைகள் இல்லை.':'No recorded views in this period.';details.append(empty);}
       else details.append(table(ta?['நாடு','மாநிலம்','நகரம்','பார்வைகள்']:['Country','State / region','City','Views'],geo.map(r=>[countryName(r.country),value(r.region),value(r.city),r.views])));
       for(const [key,title,headers] of [['countries',ta?'நாடு வாரியான மொத்தம்':'Country totals',ta?['நாடு','பார்வைகள்']:['Country','Views']],['regions',ta?'மாநிலம் வாரியான மொத்தம்':'State / region totals',ta?['நாடு','மாநிலம்','பார்வைகள்']:['Country','State / region','Views']]]){
-       const rows=stats[key];if(!Array.isArray(rows)||!rows.length)continue;const group=document.createElement('details'),label=document.createElement('summary');label.textContent=title;group.append(label);group.append(table(headers,rows.map(r=>key==='countries'?[countryName(r.country),r.views]:[countryName(r.country),value(r.region),r.views])));details.append(group);
+       const rows=stats[key];if(!Array.isArray(rows)||!rows.length)continue;const group=document.createElement('details'),label=document.createElement('summary');label.textContent=title;group.append(label);group.append(table(headers,rows.map(r=>key==='countries'?[countryName(r.country),r.views]:[countryName(r.country),value(r.region),r.views])));if(key==='regions'){group.open=true;details.insertBefore(group,scope.nextSibling)}else details.append(group);
       }
     }else{
       const upgrade=document.createElement('p');upgrade.className='stats-error';upgrade.textContent=ta?'நாடு/மாநில விவரங்களுக்கு analytics Worker update தேவை. தற்போது பழைய API நகரத் தகவல்களை மட்டுமே தருகிறது.':'Country/state details require the updated analytics Worker. The current API returns city data only.';details.append(upgrade);
@@ -85,15 +85,67 @@
   }
   const pagePath=location.pathname==='/'?'/index.html':location.pathname;
   let generation=0,loading=false;
-  async function loadCounts(){if(loading)return;loading=true;const requestGeneration=++generation;try{const response=await fetch(api+'/v1/stats?page='+encodeURIComponent(pagePath),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error('counts');const data=await response.json();if(!Number.isSafeInteger(data.pageViews)||!Number.isSafeInteger(data.siteViews)||!Array.isArray(data.locations))throw Error('counts');if(requestGeneration!==generation)return;stats=data;statsError=false;}catch{if(requestGeneration!==generation)return;statsError=true;}loading=false;drawCounts();}
+  async function loadCounts(){if(loading)return;loading=true;const requestGeneration=++generation;try{const response=await fetch(api+'/v1/stats?page='+encodeURIComponent(pagePath),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error('counts');const data=await response.json();if(!Number.isSafeInteger(data.pageViews)||!Number.isSafeInteger(data.siteViews)||!Array.isArray(data.locations))throw Error('counts');if(requestGeneration!==generation)return;stats=data;statsError=false;}catch{if(requestGeneration!==generation)return;statsError=true;}loading=false;drawCounts();}
   document.addEventListener('podaturpet:language',drawCounts);drawCounts();
   const key='pt.analytics.choice.v1',blocked=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
   let declined=false;
   try{const saved=JSON.parse(localStorage.getItem(key));declined=!!(saved&&saved.expires>Date.now()&&saved.value==='no');}catch{}
+  const ta=isTamil();
+  const quick=document.querySelector('.view-link');
+  if(quick){
+    quick.hidden=false;
+    quick.addEventListener('click',()=>{disclosure.open=true});
+  }
+  function preference(){
+    try{
+      const v=JSON.parse(localStorage.getItem(key));
+      if(v?.expires>Date.now())return v.value;
+    }catch{}
+  }
+  if(!blocked){
+    const ask=document.createElement('aside');
+    ask.id='pt-choice';
+    const explanation=document.createElement('span');
+    explanation.textContent=ta?'பார்வைகளை நாடு, மாநிலம், நகரம் வாரியாகத் தோராயமாக எண்ண அனுமதிக்கிறீர்களா? பெயர் அல்லது IP காட்டப்படாது.':'Allow page counts by approximate country, state and city? No names or IP addresses are displayed.';
+    ask.append(explanation);
+    const edit=document.createElement('button');
+    edit.type='button';
+    edit.textContent=ta?'பார்வை எண்ணிக்கை விருப்பம்':'Change analytics choice';
+    edit.onclick=()=>{ask.hidden=false;ask.scrollIntoView({block:'nearest'})};
+    counts.append(edit);
+    for(const [value,label] of [['yes',ta?'அனுமதி':'Allow'],['no',ta?'வேண்டாம்':'Decline']]){
+      const b=document.createElement('button');
+      b.type='button';b.textContent=label;
+      b.onclick=()=>{
+        const existing=document.querySelector('[data-analytics-choice="'+value+'"]');
+        if(existing)existing.click();
+        else try{
+          localStorage.setItem(key,JSON.stringify({value,expires:Date.now()+180*86400000}));
+          if(value==='no')localStorage.removeItem('pt.contact.clicks.v1');
+          document.dispatchEvent(new CustomEvent('podaturpet:analytics-choice'));
+        }catch{}
+        if(preference()!==value)explanation.textContent=ta?'விருப்பத்தைச் சேமிக்க முடியவில்லை.':'Unable to save this choice.';
+      };
+      ask.append(b);
+    }
+    styles.textContent += `
+    #pt-choice:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;background:#eaf3ee;color:#103b39;font:14px/1.5 system-ui;padding:12px 4%}
+    #pt-choice span{max-width:720px}
+    #pt-choice button,#pt-public-views>button{background:white;color:#133a39;border:1px solid #47726d;border-radius:10px;padding:10px 16px;font:600 14px system-ui;min-height:44px}
+    #pt-public-views>button{margin-top:8px}
+    #pt-public-views .pt-views-panel{max-height:620px}
+    #pt-public-views td:last-child{font-weight:700;color:#00675e}
+    `;
+    ask.hidden=!!preference();
+    const anchor=document.querySelector('.bulletins')||document.querySelector('main');
+    if(anchor?.matches(".bulletins"))anchor.after(ask);else counts.before(ask);
+    if(anchor?.matches('main'))anchor.before(ask);
+    document.addEventListener('podaturpet:analytics-choice',()=>{ask.hidden=!!preference()});
+  }
   async function start(){
     let optedIn=false;try{const saved=JSON.parse(localStorage.getItem(key));optedIn=!!(saved&&saved.expires>Date.now()&&saved.value==='yes');}catch{}
     if(!blocked&&optedIn){
-      try{await fetch(api+'/v1/view',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:pagePath,countMode:'aggregate'}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,signal:AbortSignal.timeout(10000)});}catch{}
+      try{const recorded=await fetch(api+'/v1/view',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:pagePath,countMode:'aggregate'}),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,signal:AbortSignal.timeout(10000)});if(recorded.ok&&disclosure.open){generation++;loading=false;loadCounts()}}catch{}
     }
   }
   disclosure.addEventListener('toggle',()=>{if(disclosure.open&&!stats&&!statsError)loadCounts();});
