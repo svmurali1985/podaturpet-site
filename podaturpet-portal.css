@@ -150,3 +150,41 @@ section, footer, .portal-anchor { scroll-margin-top: 1rem; }
   .site-more-languages > :not(summary) { right: auto; left: 0; }
   .portal-tiles, .business-tiles { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Town portal */
+:root{--paper:#f4f6fa;--ink:#102948;--forest:#0c2544;--mint:#ffce77;--line:#dce4ed;--muted:#475f74}
+.portal-hero{position:relative;isolation:isolate;background:#0c2544}
+.hero-photo,.hero-photo img,.portal-hero:before{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0}
+.hero-photo{z-index:-2}
+.hero-photo img{object-position:center 43%}
+.portal-hero:before{content:"";z-index:-1;background:linear-gradient(95deg,#071f3afa 5%,#092747eb 32%,#0a2b4a55 71%,#09214022),linear-gradient(0deg,#08182d9c,transparent 45%)}
+.hero-grid{display:block;padding-block:clamp(36px,5vw,72px)}
+.hero-copy{max-width:680px}
+.hero-copy h1{font-family:Georgia,serif;font-size:clamp(54px,7.5vw,108px);letter-spacing:-.045em;margin:.12em 0 .2em}
+:lang(ta) .hero-copy h1{font-family:inherit;font-size:clamp(21px,5.7vw,52px)}
+.hero-copy>p:not(.portal-label){color:white;max-width:48ch}
+.hero-photo figcaption{position:absolute;right:3%;bottom:12px;background:#071f3ada;border-radius:8px;gap:8px;color:white}
+.portal-actions{margin-top:18px}
+.portal-section,.finder{box-shadow:0 5px 20px #16366b09}
+.news-panel,.tile-icon{background:#e1efff;color:#15447c}
+.portal-tile:hover,.finder a:hover{background:#eff6ff}
+.tile-icon{border-radius:50%}
+.finder{padding:14px;background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:16px}
+.find-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.find-row label{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:10px;padding:0 14px;flex:1 1 320px;min-width:0}
+.find-row input{background:transparent;border:0;font:inherit;font-size:16px;height:48px;min-width:0;width:100%;color:var(--ink)}
+.finder a{display:block;text-decoration:none;font-weight:650;font-size:.9rem;padding:10px;color:#15447c;overflow-wrap:anywhere}
+.find-row a:last-child{background:#fff0d3;color:#714100;border-radius:9px}
+.finder [role=region]{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+@media(max-width:950px){
+.hero-grid{padding-bottom:78px}
+.portal-hero:before{background:linear-gradient(90deg,#051c38ef,#08244177),linear-gradient(0deg,#081f39aa,transparent)}
+.find-row label{flex-basis:100%}
+.find-row{gap:4px}
+.find-row a{font-size:.8rem;padding:8px}
+.hero-photo figcaption{max-width:94%;font-size:11px;padding:6px 9px}
+}
+.hero-photo{z-index:auto;background:transparent;pointer-events:none}
+.hero-photo img{z-index:-2}
+.hero-photo figcaption{pointer-events:auto}
+html[lang=ta] .finder{font-family:"Noto Sans Tamil","Tamil Sangam MN",sans-serif}

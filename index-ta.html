@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Podaturpet.com", "url": "https://podaturpet.com/", "alternateName": ["Podaturpet", "Podhaturpet", "Pothatturpettai", "பொதட்டூர்பேட்டை"], "description": "Podaturpet town guide, local news, businesses, textile sourcing, technology projects and free digital services.", "inLanguage": ["en-IN", "ta-IN"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Podaturpet.com", "url": "https://podaturpet.com/", "description": "Podaturpet town guide, local news, businesses, textile sourcing, technology projects and free digital services.", "logo": "https://podaturpet.com/images/podaturpet-logo.svg", "telephone": "+1-479-320-1970", "email": "svmuralicenterton@gmail.com", "knowsAbout": ["Podaturpet town information", "Lungi sourcing", "Business websites", "AI chatbot development", "Workflow automation"], "contactPoint": {"@type": "ContactPoint", "telephone": "+1-479-320-1970", "contactType": "customer enquiries", "availableLanguage": ["English", "Tamil"]}}</script>
 <link href="https://podaturpet.com/" hreflang="en" rel="alternate"/><link href="https://podaturpet.com/index-ta.html" hreflang="ta" rel="alternate"/><link href="https://podaturpet.com/" hreflang="x-default" rel="alternate"/>
-<link rel="stylesheet" href="/podaturpet-portal.css">
+<link rel="stylesheet" href="/podaturpet-portal.css?v=20261222">
 </head>
 <body data-page="index" data-site-area="home">
 <a class="skip-link" href="#main-content">உள்ளடக்கத்திற்குச் செல்ல</a>
@@ -48,21 +48,32 @@
     <div class="portal-wrap hero-grid">
       <div class="hero-copy">
         <p class="portal-label"><span aria-hidden="true"></span>திருவள்ளூர் மாவட்டம் · தமிழ்நாடு</p>
-        <h1 id="welcome-title">பொதட்டூர்பேட்டைக்கு வரவேற்கிறோம்</h1>
-        <p>பள்ளிப்பட்டு வட்டத்தில் உள்ள நம் ஊரை அறிந்துகொள்ளுங்கள். உள்ளூர் செய்திகள், பொதுச் சேவைகள், வணிகங்கள், நம் சமூகத்தின் தொழில்நுட்ப முயற்சிகள் அனைத்தையும் ஒரே இடத்தில் பாருங்கள்.</p>
+        <h1 id="welcome-title">பொதட்டூர்பேட்டை</h1>
+        <p>நம் ஊரின் செய்திகள், சுற்றுலா இடங்கள், அரசுச் சேவைகள், உள்ளூர் கடைகள் பற்றி இங்கே தெரிந்துகொள்ளுங்கள்.</p>
         <div class="portal-actions">
           <a class="portal-button primary" href="#town">நம் ஊரை அறிய</a>
           <a class="portal-button secondary" href="#local-information">உள்ளூர் செய்திகளைப் பார்க்க</a>
         </div>
       </div>
       <figure class="hero-photo">
-        <img src="/images/responsive/nagari-hills-960.webp" srcset="/images/responsive/nagari-hills-480.webp 480w, /images/responsive/nagari-hills-960.webp 960w" sizes="(max-width: 700px) 92vw, 50vw" alt="நகரி மலைகளின் பாறை முகடுகளும் பசுமையான சரிவுகளும்" fetchpriority="high" width="960" height="539">
+        <img src="/images/responsive/nagari-hills-960.webp" srcset="/images/responsive/nagari-hills-480.webp 480w, /images/responsive/nagari-hills-960.webp 960w" sizes="100vw" alt="நகரி மலைகளின் பாறை முகடுகளும் பசுமையான சரிவுகளும்" fetchpriority="high" width="960" height="539">
         <figcaption><span>நகரி மலைகள் · பொதட்டூர்பேட்டை அருகில்</span><a href="https://commons.wikimedia.org/wiki/File:Nagari_hills.jpg">Chirag1745 · CC0</a></figcaption>
       </figure>
     </div>
   </section>
 
   <div class="portal-wrap portal-content">
+    <div class="finder" role="search" hidden>
+      <div class="find-row">
+        <label><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+          <input type="search" placeholder="தேடுக · பள்ளி, கடை, வேலை" aria-label="தேடுக · பள்ளி, கடை, வேலை"></label>
+        <a href="/podaturpet-local-updates.html">செய்திகள்</a>
+        <a href="/podaturpet-local-business-directory.html">கடைகள்</a>
+        <a href="/advertise-on-podaturpet.html">விளம்பரம் செய்ய ↗</a>
+      </div>
+      <div role="region" aria-label="தேடல் முடிவுகள்" aria-live="polite" hidden></div>
+    </div>
+    <script defer src="/town-finder.js"></script>
     <div class="portal-columns">
       <section class="portal-section" id="town" aria-labelledby="town-title">
         <span id="portal-discover-title" class="portal-anchor" aria-hidden="true"></span><span id="why-podaturpet" class="portal-anchor" aria-hidden="true"></span><span id="town-overview-title" class="portal-anchor" aria-hidden="true"></span>

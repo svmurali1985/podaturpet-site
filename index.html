@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Podaturpet.com", "url": "https://podaturpet.com/", "alternateName": ["Podaturpet", "Podhaturpet", "Pothatturpettai", "பொதட்டூர்பேட்டை"], "description": "Podaturpet town guide, local news, businesses, textile sourcing, technology projects and free digital services.", "inLanguage": ["en-IN", "ta-IN"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Podaturpet.com", "url": "https://podaturpet.com/", "description": "Podaturpet town guide, local news, businesses, textile sourcing, technology projects and free digital services.", "logo": "https://podaturpet.com/images/podaturpet-logo.svg", "telephone": "+1-479-320-1970", "email": "svmuralicenterton@gmail.com", "knowsAbout": ["Podaturpet town information", "Lungi sourcing", "Business websites", "AI chatbot development", "Workflow automation"], "contactPoint": {"@type": "ContactPoint", "telephone": "+1-479-320-1970", "contactType": "customer enquiries", "availableLanguage": ["English", "Tamil"]}}</script>
 <link href="https://podaturpet.com/" hreflang="en" rel="alternate"/><link href="https://podaturpet.com/index-ta.html" hreflang="ta" rel="alternate"/><link href="https://podaturpet.com/" hreflang="x-default" rel="alternate"/>
-<link rel="stylesheet" href="/podaturpet-portal.css">
+<link rel="stylesheet" href="/podaturpet-portal.css?v=20261222">
 </head>
 <body data-page="index" data-site-area="home">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -48,21 +48,32 @@
     <div class="portal-wrap hero-grid">
       <div class="hero-copy">
         <p class="portal-label"><span aria-hidden="true"></span>Tiruvallur District · Tamil Nadu</p>
-        <h1 id="welcome-title">Welcome to Podaturpet</h1>
-        <p>Get to know our town in Pallipattu taluk. Find local news and public services, discover neighbourhood businesses, and see what our community is building.</p>
+        <h1 id="welcome-title">Podaturpet</h1>
+        <p>Discover nearby places, find public services and meet the businesses that keep our town moving.</p>
         <div class="portal-actions">
           <a class="portal-button primary" href="#town">Explore our town</a>
           <a class="portal-button secondary" href="#local-information">See local updates</a>
         </div>
       </div>
       <figure class="hero-photo">
-        <img src="/images/responsive/nagari-hills-960.webp" srcset="/images/responsive/nagari-hills-480.webp 480w, /images/responsive/nagari-hills-960.webp 960w" sizes="(max-width: 700px) 92vw, 50vw" alt="Rocky ridges and green slopes of the Nagari Hills" fetchpriority="high" width="960" height="539">
+        <img src="/images/responsive/nagari-hills-960.webp" srcset="/images/responsive/nagari-hills-480.webp 480w, /images/responsive/nagari-hills-960.webp 960w" sizes="100vw" alt="Rocky ridges and green slopes of the Nagari Hills" fetchpriority="high" width="960" height="539">
         <figcaption><span>Nagari Hills · Near Podaturpet</span><a href="https://commons.wikimedia.org/wiki/File:Nagari_hills.jpg">Chirag1745 · CC0</a></figcaption>
       </figure>
     </div>
   </section>
 
   <div class="portal-wrap portal-content">
+    <div class="finder" role="search" hidden>
+      <div class="find-row">
+        <label><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+          <input type="search" placeholder="Search schools, offices, jobs…" aria-label="Search schools, offices, jobs…"></label>
+        <a href="/podaturpet-local-updates.html">Weekly news</a>
+        <a href="/podaturpet-local-business-directory.html">Local shops</a>
+        <a href="/advertise-on-podaturpet.html">Advertise here ↗</a>
+      </div>
+      <div role="region" aria-label="Search results" aria-live="polite" hidden></div>
+    </div>
+    <script defer src="/town-finder.js"></script>
     <div class="portal-columns">
       <section class="portal-section" id="town" aria-labelledby="town-title">
         <span id="portal-discover-title" class="portal-anchor" aria-hidden="true"></span><span id="why-podaturpet" class="portal-anchor" aria-hidden="true"></span><span id="town-overview-title" class="portal-anchor" aria-hidden="true"></span>
