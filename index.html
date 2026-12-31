@@ -28,7 +28,16 @@
 <style>
 #main-content .portal-content{width:min(96%,1640px)}
 .ppzone{display:grid;grid-template-columns:210px minmax(0,1fr) 258px;gap:18px;align-items:start}
-.ppzone>.portal-columns{min-width:0}
+.ppcore,.ppzone>*,.ppcore .portal-columns>*,.ppfeature>*{min-width:0}
+.ppzone,.ppnews,.portal-footer,.portal-survey{overflow-wrap:anywhere}
+.ppcore .section-head,.portal-survey{flex-wrap:wrap}
+.ppcore .portal-columns:last-child{margin-bottom:0}
+.ppzone{margin-bottom:20px}
+.ppzone .ppad{position:static}
+.ppcore .portal-section{container-type:inline-size}
+@container (max-width:475px){.ppcore .portal-tiles,.ppcore .business-tiles{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1199px){.ppcore .portal-columns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ppnews .ppfeature{grid-template-columns:repeat(2,minmax(0,1fr))}.ppnews .ppfeature img{height:155px}.ppfeature span{grid-column:1/-1;padding:14px}}
 .ppad,.pptrip a{display:block;border-radius:18px;overflow:hidden;color:white}
 .ppad{background:linear-gradient(145deg,#732046,#37164a);padding:20px;line-height:1.65;position:sticky;top:92px}
 .ppad strong{display:block;font-size:19px;margin:12px 0}
@@ -91,7 +100,7 @@
     <script defer src="/town-finder.js"></script>
     <div class="promos"><a href="/podaturpet-local-business-directory.html"><img src="/images/local-shops-illustration.webp" alt=""><div><small>SHOP LOCAL</small><strong>Find a local shop ↗</strong></div></a><a href="/lungi-product-catalogue.html?lang=en"><img src="/images/responsive/lungi-colors-800.webp" alt=""><div><small>WHOLESALE</small><strong>Browse lungis ↗</strong></div></a><a href="/business-website-development.html"><img src="/images/refresh/business-studio.webp" alt=""><div><small>MuraRaj Technologies</small><strong>Build a free website ↗</strong></div></a></div>
  <div class="helpline"><b>Podaturpet Town Panchayat</b><a href="tel:+914427849250">044 2784 9250</a><a href="https://tiruvallur.nic.in/department/town-panchayat/">District directory ↗</a><a href="#pt-public-views" class="view-link" hidden>Visitor locations ↓</a></div>
- <div class="ppzone"><aside class="pptrip"><b style="grid-column:1/-1">Explore nearby</b><a href="/podaturpet-tourist-places.html#tiruttani"><img src="/images/region/tiruttani.webp" alt=""><span>Tiruttani ↗</span></a><a href="/podaturpet-tourist-places.html#sholingur"><img src="/images/region/sholingur.webp" alt=""><span>Sholingur ↗</span></a><a href="/podaturpet-tourist-places.html#poondi"><img src="/images/region/poondi.webp" alt=""><span>Poondi ↗</span></a><a href="/podaturpet-tourist-places.html#pulicat"><img src="/images/region/pulicat.webp" alt=""><span>Pulicat ↗</span></a></aside><div class="portal-columns">
+ <div class="ppzone"><aside class="pptrip"><b style="grid-column:1/-1">Explore nearby</b><a href="/podaturpet-tourist-places.html#tiruttani"><img src="/images/region/tiruttani.webp" alt=""><span>Tiruttani ↗</span></a><a href="/podaturpet-tourist-places.html#sholingur"><img src="/images/region/sholingur.webp" alt=""><span>Sholingur ↗</span></a><a href="/podaturpet-tourist-places.html#poondi"><img src="/images/region/poondi.webp" alt=""><span>Poondi ↗</span></a><a href="/podaturpet-tourist-places.html#pulicat"><img src="/images/region/pulicat.webp" alt=""><span>Pulicat ↗</span></a></aside><div class="ppcore"><div class="portal-columns">
       <section class="portal-section" id="town" aria-labelledby="town-title">
         <span id="portal-discover-title" class="portal-anchor" aria-hidden="true"></span><span id="why-podaturpet" class="portal-anchor" aria-hidden="true"></span><span id="town-overview-title" class="portal-anchor" aria-hidden="true"></span>
         <div class="section-head"><h2 id="town-title">Explore Our Town</h2><a class="text-link" href="/podaturpet-town-guide.html">Full town guide ↗</a></div>
@@ -165,7 +174,7 @@
         </div>
       </section>
     </div>
-    <aside class="ppad"><small>MuraRaj Technologies</small><strong>Want to advertise your shop or company?</strong><p>Need a website or help with computers or technology? Tell us what you need.</p><a href="https://wa.me/14793201970">Chat on WhatsApp ↗</a></aside></div>
+    </div><aside class="ppad"><small>MuraRaj Technologies</small><strong>Want to advertise your shop or company?</strong><p>Need a website or help with computers or technology? Tell us what you need.</p><a href="https://wa.me/14793201970">Chat on WhatsApp ↗</a></aside></div>
 <section class="portal-survey" aria-labelledby="visitor-survey-title">
 <div>
 <h2 id="visitor-survey-title" data-site-en="Visiting from outside India?" data-site-ta="இந்தியாவுக்கு வெளியிலிருந்து பார்க்கிறீர்களா?">Visiting from outside India?</h2>
