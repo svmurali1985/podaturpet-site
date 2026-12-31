@@ -25,6 +25,35 @@
 <link rel="stylesheet" href="/podaturpet-portal.css?v=20261222">
 <link rel="stylesheet" href="/showcase.css">
 <script defer src="/showcase.js"></script>
+<style>
+#main-content .portal-content{width:min(96%,1640px)}
+.ppzone{display:grid;grid-template-columns:210px minmax(0,1fr) 258px;gap:18px;align-items:start}
+.ppzone>.portal-columns{min-width:0}
+.ppad,.pptrip a{display:block;border-radius:18px;overflow:hidden;color:white}
+.ppad{background:linear-gradient(145deg,#732046,#37164a);padding:20px;line-height:1.65;position:sticky;top:92px}
+.ppad strong{display:block;font-size:19px;margin:12px 0}
+.ppad small{color:#ffcf79;font-weight:800}
+.ppad a{display:block;background:#ffca62;color:#341434;padding:10px;border-radius:10px;text-align:center;font-weight:bold}
+.pptrip{display:grid;gap:14px}
+.pptrip a{background:#075a59;font-weight:bold;text-decoration:none;padding-bottom:10px}
+.pptrip a:nth-child(even){background:#9c3a21}
+.pptrip img{display:block;width:100%;height:142px;object-fit:cover;margin-bottom:10px}
+.pptrip span{padding-left:12px}
+.pptrip a:hover,.ppad a:hover{filter:brightness(1.14)}
+@media(max-width:1399px){.ppzone{grid-template-columns:minmax(0,1fr) 250px}.pptrip{grid-row:2;grid-column:1/-1;grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1099px){.ppzone{display:flex;flex-direction:column;align-items:stretch}.ppad{order:-2;position:static}.pptrip{order:-1;grid-template-columns:repeat(2,minmax(0,1fr))}.pptrip img{height:110px}.pptrip span{font-size:14px;padding-left:6px}}
+
+.ppnews{display:grid;grid-template-columns:1.1fr 1fr;background:#fff0cf;color:#402239}
+.ppnotice{padding:22px 5%;align-self:center}
+.ppnews strong{display:block;font-size:clamp(18px,1.6vw,27px);line-height:1.5}
+.ppnews p{margin:8px 0 14px;line-height:1.65;color:inherit}
+.ppfeature{display:grid;grid-template-columns:1fr 1fr 1.4fr;align-items:center;background:#47163e;color:white;gap:6px;text-decoration:none}
+.ppfeature img{height:100%;min-height:185px;width:100%;object-fit:cover;max-height:280px}
+.ppfeature span{padding:14px}
+.ppnews .ppbutton{display:inline-block;color:#fff;background:#006453;border-radius:24px;padding:9px 16px;text-decoration:none;font-weight:700}
+.ppfeature b{display:block;color:#ffda7c;margin-top:12px}
+@media(max-width:900px){.ppnews{grid-template-columns:1fr}.ppfeature{grid-template-columns:1fr 1fr 1.6fr}.ppfeature img{min-height:145px;max-height:195px}.ppfeature span{padding:8px}.ppfeature strong{font-size:16px}}
+</style>
 </head>
 <body data-page="index" data-site-area="home">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -46,6 +75,8 @@
   </div>
 </header>
 <main id="main-content">
+<div class="ppnews"><div class="ppnotice"><strong>A notice for Podaturpet residents</strong><p>Want to promote your shop or company on Podaturpet.com? Tell us what kind of website you need, or ask us for help with any computer or technology question.</p><a class="ppbutton" href="https://wa.me/14793201970">Contact us on WhatsApp ↗</a></div><a class="ppfeature" href="/lungi-product-catalogue.html?lang=en"><img src="/images/Newphoto1.jpeg" alt=""><img src="/images/newphoto2.jpeg" alt=""><span><strong>Podaturpet lungis</strong><b>Explore the latest designs →</b></span></a></div>
+
   <section class="showcase" id="home" aria-label="Highlights"><div class="stage"><article class="story" ><img src="/images/responsive/nagari-hills-960.webp" alt="" fetchpriority="high"><div class="story-in"><b>Tiruvallur district   /   Tamil Nadu</b><h1>Discover <em>Podaturpet.</em></h1><p>From the looms of Pallipattu taluk to the slopes of Nagari Hills. Find a place to visit, a local shop or a public service.</p><div class="story-actions"><a href="/podaturpet-tourist-places.html">Plan a visit →</a><a href="#town">Town guide</a></div></div><a class="credit" href="https://commons.wikimedia.org/wiki/File:Nagari_hills.jpg">Nagari Hills · Chirag1745 / CC0</a></article><article class="story" hidden><img src="/images/responsive/hero-lungi-generations-2026-1280.webp" alt="" fetchpriority="low"><div class="story-in"><b>Podaturpet textiles  /  Wholesale</b><h2>Woven in <em>Podaturpet.</em></h2><p>Compare checks, colours and borders. Send your quantity and delivery city for a wholesale quote.</p><div class="story-actions"><a href="/lungi-product-catalogue.html?lang=en">Shop designs →</a><a href="https://wa.me/14793201970?text=Wholesale%20lungis%20-%20Quantity%3A%20___%20City%3A%20___">Get a quote</a></div></div></article><article class="story" hidden><img src="/images/refresh/business-studio.webp" alt="" fetchpriority="low"><div class="story-in"><b>MuraRaj Technologies</b><h2>Bring your shop <em>online.</em></h2><p>Need a website for your business? Ask about free website development, maintenance and support.</p><div class="story-actions"><a href="/business-website-development.html">Free website help →</a><a href="https://wa.me/14793201970?text=I%20need%20a%20website%20for%20my%20business">Contact us</a></div></div></article></div><div class="deck" hidden><button type="button" aria-pressed="true"><img alt="" src="/images/responsive/nagari-hills-960.webp"><span>Our town</span></button><button type="button" aria-pressed="false"><img alt="" src="/images/responsive/hero-lungi-generations-2026-1280.webp"><span>Lungis</span></button><button type="button" aria-pressed="false"><img alt="" src="/images/refresh/business-studio.webp"><span>Digital services</span></button><button class="play" aria-label="Pause slides">Ⅱ</button></div></section><div class="bulletins" id="headlines"><a href="/podaturpet-local-updates.html#official-news">District news →</a><a href="https://tiruvallur.nic.in/pr-798_22122026/"><small>22 DEC 2026  →</small>State award for girls under 18</a><a href="https://tiruvallur.nic.in/pr-795_21122026/"><small>21 DEC 2026  →</small>Samba paddy sales require crop details</a><a href="https://tiruvallur.nic.in/pr-796_21122026/"><small>21 DEC 2026  →</small>Call for skill training providers</a></div><div class="portal-wrap portal-content">
     <div class="finder" role="search" hidden>
       <div class="find-row">
@@ -60,7 +91,7 @@
     <script defer src="/town-finder.js"></script>
     <div class="promos"><a href="/podaturpet-local-business-directory.html"><img src="/images/local-shops-illustration.webp" alt=""><div><small>SHOP LOCAL</small><strong>Find a local shop ↗</strong></div></a><a href="/lungi-product-catalogue.html?lang=en"><img src="/images/responsive/lungi-colors-800.webp" alt=""><div><small>WHOLESALE</small><strong>Browse lungis ↗</strong></div></a><a href="/business-website-development.html"><img src="/images/refresh/business-studio.webp" alt=""><div><small>MuraRaj Technologies</small><strong>Build a free website ↗</strong></div></a></div>
  <div class="helpline"><b>Podaturpet Town Panchayat</b><a href="tel:+914427849250">044 2784 9250</a><a href="https://tiruvallur.nic.in/department/town-panchayat/">District directory ↗</a><a href="#pt-public-views" class="view-link" hidden>Visitor locations ↓</a></div>
- <div class="portal-columns">
+ <div class="ppzone"><aside class="pptrip"><b style="grid-column:1/-1">Explore nearby</b><a href="/podaturpet-tourist-places.html#tiruttani"><img src="/images/region/tiruttani.webp" alt=""><span>Tiruttani ↗</span></a><a href="/podaturpet-tourist-places.html#sholingur"><img src="/images/region/sholingur.webp" alt=""><span>Sholingur ↗</span></a><a href="/podaturpet-tourist-places.html#poondi"><img src="/images/region/poondi.webp" alt=""><span>Poondi ↗</span></a><a href="/podaturpet-tourist-places.html#pulicat"><img src="/images/region/pulicat.webp" alt=""><span>Pulicat ↗</span></a></aside><div class="portal-columns">
       <section class="portal-section" id="town" aria-labelledby="town-title">
         <span id="portal-discover-title" class="portal-anchor" aria-hidden="true"></span><span id="why-podaturpet" class="portal-anchor" aria-hidden="true"></span><span id="town-overview-title" class="portal-anchor" aria-hidden="true"></span>
         <div class="section-head"><h2 id="town-title">Explore Our Town</h2><a class="text-link" href="/podaturpet-town-guide.html">Full town guide ↗</a></div>
@@ -134,7 +165,8 @@
         </div>
       </section>
     </div>
-    <section class="portal-survey" aria-labelledby="visitor-survey-title">
+    <aside class="ppad"><small>MuraRaj Technologies</small><strong>Want to advertise your shop or company?</strong><p>Need a website or help with computers or technology? Tell us what you need.</p><a href="https://wa.me/14793201970">Chat on WhatsApp ↗</a></aside></div>
+<section class="portal-survey" aria-labelledby="visitor-survey-title">
 <div>
 <h2 id="visitor-survey-title" data-site-en="Visiting from outside India?" data-site-ta="இந்தியாவுக்கு வெளியிலிருந்து பார்க்கிறீர்களா?">Visiting from outside India?</h2>
 <p data-site-en="For a short visitor survey, please WhatsApp us the country you’re visiting from." data-site-ta="ஒரு சிறிய பார்வையாளர் கணக்கெடுப்புக்காக, எந்த நாட்டிலிருந்து பார்க்கிறீர்கள் என்பதை வாட்ஸ்அப்பில் தெரிவியுங்கள்.">For a short visitor survey, please WhatsApp us the country you’re visiting from.</p>
