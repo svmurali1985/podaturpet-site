@@ -63,6 +63,20 @@
 .ppfeature b{display:block;color:#ffda7c;margin-top:12px}
 @media(max-width:900px){.ppnews{grid-template-columns:1fr}.ppfeature{grid-template-columns:1fr 1fr 1.6fr}.ppfeature img{min-height:145px;max-height:195px}.ppfeature span{padding:8px}.ppfeature strong{font-size:16px}}
 </style>
+<style>
+.townpop{display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;gap:16px;padding:20px 5%;background:radial-gradient(ellipse at 60% 100%,#5143af,transparent 62%),linear-gradient(115deg,#081939,#123963 65%,#075962);color:white;font:16px/1.55 system-ui,sans-serif}
+.townpop strong{display:block;color:white;font-size:clamp(20px,2vw,30px);line-height:1.4}
+.townpop p{color:#def3ff;margin:6px 0 14px}
+.townpop svg{width:100%;max-width:310px;justify-self:center;filter:drop-shadow(0 6px 7px #07183645)}
+.townpop a{display:inline-block;background:#73f7d6;color:#072943;text-decoration:none;padding:10px 17px;border-radius:24px;font-weight:700}
+.townpop a:last-child.popshop{display:block;background:repeating-linear-gradient(45deg,#ffffff0b 0 6px,transparent 6px 13px),#122451aa;border:1px solid #ffffff55;border-radius:16px;padding:18px;color:#92ffea}
+.townpop .popshop strong{font-size:19px;margin-bottom:6px}
+.townpop a:hover{box-shadow:0 0 0 2px white}
+@media(prefers-reduced-motion:no-preference){.townpop .popwave{transform-origin:55px 121px;animation:townwave 1s ease-in-out 4}}
+@keyframes townwave{50%{transform:rotate(23deg)}}
+@media(max-width:850px){.townpop{grid-template-columns:1fr 34%;gap:10px}.townpop .popshop{grid-column:1/-1;text-align:center}.townpop .popshop strong{display:inline;margin-right:10px}}
+@media(max-width:540px){.townpop{grid-template-columns:1fr;text-align:center;padding:14px}.townpop svg{grid-row:1;width:175px}.townpop a:last-child.popshop{padding:10px}.townpop .popshop strong{display:block}}
+</style>
 </head>
 <body data-page="index" data-site-area="home">
 <a class="skip-link" href="#main-content">உள்ளடக்கத்திற்குச் செல்ல</a>
@@ -84,7 +98,27 @@
   </div>
 </header>
 <main id="main-content">
-<div class="ppnews"><div class="ppnotice"><strong>பொதட்டூர்பேட்டை மக்களுக்கு ஓர் அறிவிப்பு!</strong><p>உங்கள் கடை அல்லது நிறுவனத்தை Podaturpet.com-ல் விளம்பரப்படுத்த வேண்டுமா? உங்களுக்கு எந்த வகை வெப்சைட் வேண்டுமென்றாலும் எங்களிடம் கேளுங்கள். கம்ப்யூட்டர் மற்றும் தொழில்நுட்ப உதவிக்கும் எங்களைத் தொடர்புகொள்ளுங்கள்.</p><a class="ppbutton" href="https://wa.me/14793201970">WhatsApp-ல் பேசலாம் ↗</a></div><a class="ppfeature" href="/lungi-product-catalogue.html?lang=ta"><img src="/images/Newphoto1.jpeg" alt=""><img src="/images/newphoto2.jpeg" alt=""><span><strong>பொதட்டூர்பேட்டை லுங்கிகள்</strong><b>லேட்டஸ்ட் டிசைன்களைப் பாருங்கள் →</b></span></a></div>
+<section class="townpop">
+<div><strong>உங்கள் கடைக்கும் ஒரு இணையதளம்</strong><p>Podaturpet.com-ல் விளம்பரம் செய்யவும், இணையதளம் உருவாக்கவும், கணினி உதவிக்கும் எங்களை அணுகுங்கள்.</p><a class="popchat" href="https://wa.me/14793201970">WhatsApp-ல் பேசலாம் ↗</a></div>
+<svg viewBox="0 0 300 180" aria-hidden="true" fill="#fff">
+<defs><linearGradient id="popIce" x2=".4" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#93cbff"/></linearGradient></defs>
+<ellipse cx="150" cy="159" rx="119" ry="10" fill="#131643" opacity=".48"/>
+<path fill="#80ffee" d="M18 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM255 10l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/>
+<circle cx="161" cy="34" r="5" fill="#ff90bc"/><circle cx="286" cy="123" r="4"/>
+<rect x="160" y="71" width="102" height="84" rx="13" fill="#ffe1ee"/>
+<path fill="#ff638c" d="M163 49h95l15 33q-10 22-24 3-13 17-26 0-13 18-26 0-13 17-26 0-12 18-23-3z"/>
+<path d="M181 49h19l-3 36q-13 17-26 0zM220 49h19l10 36q-13 17-26 0z"/>
+<g fill="#31204c"><circle cx="189" cy="117" r="5"/><circle cx="233" cy="117" r="5"/><path d="M200 125q11 18 22 0z"/></g>
+<g fill="url(#popIce)">
+<g class="popwave"><path d="M61 123Q30 132 23 91" stroke="#aff" stroke-width="13" fill="none"/><rect x="8" y="64" width="28" height="38" rx="14"/><circle cx="22" cy="82" r="7" fill="#28cabf"/></g>
+<rect x="55" y="96" width="69" height="57" rx="24"/><rect x="122" y="105" width="20" height="36" rx="10" transform="rotate(-22 132 123)"/>
+<path stroke="white" stroke-width="5" d="M89 40V21"/><circle cx="89" cy="17" r="8" fill="#66ffdc"/>
+<rect x="34" y="33" width="110" height="77" rx="31"/><rect x="44" y="44" width="90" height="54" rx="22" fill="#101e49"/>
+<path d="M67 64v9m44-9v9M82 80q7 8 14 0" stroke="#67ffea" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path fill="#fb5088" d="M89 123c-11-13-25 2 0 16 25-14 11-29 0-16"/>
+</g></svg>
+<a class="popshop" href="/lungi-product-catalogue.html?lang=ta"><span><strong>பொதட்டூர்பேட்டை லுங்கிகள்</strong><b>லேட்டஸ்ட் டிசைன்களைப் பாருங்கள் →</b></span></a>
+</section>
 
   <section class="showcase" id="home" aria-label="சிறப்புகள்"><div class="stage"><article class="story" ><img src="/images/responsive/nagari-hills-960.webp" alt="" fetchpriority="high"><div class="story-in"><b>திருவள்ளூர் மாவட்டம்  /  தமிழ்நாடு</b><h1>நம் ஊர் <em>பொதட்டூர்பேட்டை</em></h1><p>நெசவுக்குப் பெயர்பெற்ற நம் ஊரின் கதைகள், அருகிலுள்ள சுற்றுலாத் தலங்கள், கடைகள், அரசுச் சேவைகள்.</p><div class="story-actions"><a href="/podaturpet-tourist-places.html">சுற்றிப் பார்க்க →</a><a href="#town">ஊர் வழிகாட்டி</a></div></div><a class="credit" href="https://commons.wikimedia.org/wiki/File:Nagari_hills.jpg">Nagari Hills · Chirag1745 / CC0</a></article><article class="story" hidden><img src="/images/responsive/hero-lungi-generations-2026-1280.webp" alt="" fetchpriority="low"><div class="story-in"><b>பொதட்டூர்பேட்டை  /  மொத்த விற்பனை</b><h2>நம் ஊர் <em>லுங்கிகள்</em></h2><p>கட்டம், நிறம், கரை வகைகளைப் பாருங்கள். மொத்த விலைக்கு எண்ணிக்கையையும் அனுப்ப வேண்டிய ஊரையும் தெரிவியுங்கள்.</p><div class="story-actions"><a href="/lungi-product-catalogue.html?lang=ta">டிசைன்கள் →</a><a href="https://wa.me/14793201970?text=Wholesale%20lungis%20-%20Quantity%3A%20___%20City%3A%20___">விலை கேட்க</a></div></div></article><article class="story" hidden><img src="/images/refresh/business-studio.webp" alt="" fetchpriority="low"><div class="story-in"><b>MuraRaj Technologies</b><h2>உங்கள் கடை <em>இணையத்தில்</em></h2><p>உங்கள் தொழிலுக்கு இணையதளம் வேண்டுமா? இலவச இணையதள உருவாக்கம் மற்றும் பராமரிப்புக்கு எங்களை அணுகுங்கள்.</p><div class="story-actions"><a href="/business-website-development.html">இலவச உதவி →</a><a href="https://wa.me/14793201970?text=I%20need%20a%20website%20for%20my%20business">தொடர்புக்கு</a></div></div></article></div><div class="deck" hidden><button type="button" aria-pressed="true"><img alt="" src="/images/responsive/nagari-hills-960.webp"><span>நம் ஊர்</span></button><button type="button" aria-pressed="false"><img alt="" src="/images/responsive/hero-lungi-generations-2026-1280.webp"><span>லுங்கிகள்</span></button><button type="button" aria-pressed="false"><img alt="" src="/images/refresh/business-studio.webp"><span>சேவைகள்</span></button><button class="play" aria-label="நிறுத்து">Ⅱ</button></div></section><div class="bulletins" id="headlines"><a href="/podaturpet-local-updates.html#official-news">மாவட்டச் செய்திகள் →</a><a href="https://tiruvallur.nic.in/pr-798_22122026/"><small>22 டிச 2026  →</small>சிறுமிகளுக்கான மாநில விருது</a><a href="https://tiruvallur.nic.in/pr-795_21122026/"><small>21 டிச 2026  →</small>சம்பா நெல் கொள்முதலுக்குச் சாகுபடி விவரம் தேவை</a><a href="https://tiruvallur.nic.in/pr-796_21122026/"><small>21 டிச 2026  →</small>திறன் பயிற்சி நிறுவனங்களுக்கு அழைப்பு</a></div><div class="portal-wrap portal-content">
     <div class="finder" role="search" hidden>
